@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhiraj Kanse | AI & Algorithms Engineer</title>
+  <meta name="description" content="Portfolio website of Abhiraj Kanse - AI & Algorithms Engineer with experience in machine learning, medical imaging, deep learning, and computer vision." />
+  <style>
+    :root{
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --card: rgba(255,255,255,0.06);
+      --text: #eaf0ff;
+      --muted: #b4bfdc;
+      --accent: #67c1ff;
+      --accent-2: #9bffcf;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+      --maxw: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(103,193,255,0.15), transparent 25%),
+        radial-gradient(circle at top left, rgba(155,255,207,0.10), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(92%, var(--maxw));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0 10px;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,0.75);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(103,193,255,0.10);
+      color: var(--accent);
+      border: 1px solid rgba(103,193,255,0.22);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 1.1;
+      margin: 0 0 14px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4da8ff);
+      color: #081120;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .hero-card p {
+      margin: 6px 0;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    .section h2 {
+      font-size: 1.7rem;
+      margin: 0 0 18px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 760px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 5px;
+      font-size: 1.1rem;
+    }
+
+    .meta {
+      color: var(--accent-2);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 10px 0 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .footer {
+      padding: 40px 0 60px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .highlight {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero {
+        padding-top: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">Abhiraj Kanse</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">AI • Algorithms • Computer Vision • Deep Learning</span>
+          <h1>AI & Algorithms Engineer</h1>
+          <p class="subtitle">
+            I work on machine learning, computer vision, deep learning, and applied algorithm development, with experience spanning medical imaging, fingerprint AI, repository automation with LLM-based agents, and alignment algorithms for semiconductor inspection workflows.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:abhirajskanse@gmail.com">Email Me</a>
+            <a class="btn btn-secondary" href="https://tinyurl.com/yx8s5bu6" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="card hero-card">
+          <h3>Quick Info</h3>
+          <p><span class="highlight">Location:</span> Chennai, India</p>
+          <p><span class="highlight">Email:</span> <a href="mailto:abhirajskanse@gmail.com">abhirajskanse@gmail.com</a></p>
+          <p><span class="highlight">Phone:</span> <a href="tel:+919969113740">+91 99691 13740</a></p>
+          <p><span class="highlight">Current Role:</span> Algorithms and AI Engineer at KLA</p>
+          <p><span class="highlight">Education:</span> B.Tech + M.Tech, Electrical Engineering, IIT Bombay</p>
+          <p><span class="highlight">Minor:</span> Computer Science</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About</h2>
+        <p class="section-intro">
+          I am an engineer with a background in AI, machine learning, signal processing, and computer vision. My work has covered deep learning model development, transfer learning, graph-based learning, medical imaging, anti-spoofing systems, automation using LLM-driven agents, and alignment algorithm support for evolving inspection geometries.
+        </p>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <h2>Work Experience</h2>
+        <div class="grid-2">
+
+          <div class="card">
+            <div class="timeline-item">
+              <h3>KLA Corporation — Algorithms and AI Engineer</h3>
+              <div class="meta">Chennai • Oct 2025 – Present</div>
+              <ul>
+                <li>Enhanced alignment algorithms to support different wafer geometries for defect detection pipelines.</li>
+                <li>Debugged multiple algorithm issues across legacy code paths and new feature development.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <h3>Intel Technologies — AI Software Engineer</h3>
+              <div class="meta">Bangalore • Aug 2024 – Oct 2025</div>
+              <ul>
+                <li>Worked on building agents to automate large repository rebase tasks using LLMs and the Autogen framework.</li>
+                <li>Validated multiple models, including Llama2 and MiniGPT, on Intel Gaudi AI accelerators.</li>
+                <li>Assessed feature gaps between Gaudi HPU and NVIDIA GPU platforms to support recent functionality.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="timeline-item">
+              <h3>Qualcomm India — Senior Algorithm Engineer, Deep Learning</h3>
+              <div class="meta">Hyderabad • Apr 2022 – Jul 2024</div>
+              <ul>
+                <li>Worked with a team to develop CNN-based AI models for fingerprint technology.</li>
+                <li>Explored performance improvement methods that resulted in a 5% increase in AUC10.</li>
+                <li>Designed anti-spoofing algorithms to optimize the FRR–SAR trade-off across benchmark datasets.</li>
+                <li>Contributed across the full pipeline from model design to simulation, quantization, and deployment.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <h3>Qualcomm India — Software Engineer</h3>
+              <div class="meta">Jul 2021 – Apr 2022</div>
+              <ul>
+                <li>Developed clock driver code for multiple Snapdragon chipsets.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <h3>Qualcomm India — Interim Engineering Intern</h3>
+              <div class="meta">May 2019 – Jul 2019</div>
+              <ul>
+                <li>Received PPO following internship work.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="section">
+      <div class="container">
+        <h2>Research Experience</h2>
+        <div class="card">
+          <div class="timeline-item">
+            <h3>M.Tech Thesis & Research — IIT Bombay</h3>
+            <div class="meta">Guide: Prof. Amit Sethi • Jan 2020 – May 2021</div>
+            <ul>
+              <li><strong>Cautious AI: Out-of-Distribution Detection in Medical Imaging</strong> — Proposed a method to flag test-time out-of-distribution samples for cancer classification, improving AUC by 3–18% over prior approaches. Published in Journal of Clinical Oncology Clinical Cancer Informatics.</li>
+              <li><strong>Memory Efficient Adaptive Attention for Multiple Domain Learning</strong> — Designed attention adaptors for transfer learning with 10× reduction in trainable parameters compared to prior methods; submitted to CVPR 2022.</li>
+              <li><strong>Learning Spatial Dependencies using Graph Neural Networks</strong> — Worked on extracting interest points at multiple spatial scales to represent images as graphs and perform classification and segmentation.</li>
+              <li><strong>Nuclei Instance Segmentation</strong> — Developed a multi-task learning model using PyTorch and achieved 76.7 and 28.2 AP50 using Detectron2 for nuclei segmentation and classification.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Key Academic Projects</h2>
+        <div class="grid-2">
+
+          <div class="card">
+            <div class="timeline-item">
+              <h3>Digital Photography with Flash / No-Flash Pair</h3>
+              <div class="meta">Oct 2019 – Nov 2019</div>
+              <ul>
+                <li>Implemented high-frequency detail transfer from a research paper.</li>
+                <li>Improved denoising using a modified joint bilateral filtering approach.</li>
+                <li>Compared joint bilateral filtering with PCA-based image denoising.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <h3>Ultrasound Nerve Segmentation</h3>
+              <div class="meta">Oct 2020 – Nov 2020</div>
+              <ul>
+                <li>Implemented U-Net on the Kaggle Ultrasound Nerve Segmentation challenge.</li>
+                <li>Modified the architecture using ideas inspired by multi-task learning and improved IoU by 4.0.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <h3>Self-Supervised Contextual Bandits</h3>
+              <div class="meta">Mar 2021 – Apr 2021</div>
+              <ul>
+                <li>Developed a bandit algorithm with improved context generation inspired by self-supervised learning and contrastive loss.</li>
+                <li>Compared the approach against LinUCB and NeuralUCB with improved cumulative reward.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="timeline-item">
+              <h3>Non-Invasive Glucometer</h3>
+              <div class="meta">Jan 2019 – Apr 2019</div>
+              <ul>
+                <li>Built a multi-sensor non-invasive glucose monitoring device using infrared and ultrasonic transceivers.</li>
+                <li>Fabricated PCBs for the phase sensitive detector and IR sensor using Eagle.</li>
+                <li>Achieved 91.94% accuracy using Arduino-based signal processing with a regression model.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <h3>Speech Enhancement using Kalman Filter</h3>
+              <div class="meta">Nov 2019</div>
+              <ul>
+                <li>Implemented Kalman filtering in MATLAB for noise reduction in speech signals.</li>
+                <li>Studied performance under white, random, and color noise models and compared with Wiener filtering.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Technical Skills</h2>
+        <div class="card">
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">C++</span>
+            <span class="chip">PyTorch</span>
+            <span class="chip">TensorFlow</span>
+            <span class="chip">MATLAB</span>
+            <span class="chip">NumPy</span>
+            <span class="chip">Scikit-learn</span>
+            <span class="chip">SciLab</span>
+            <span class="chip">Machine Learning</span>
+            <span class="chip">Deep Learning</span>
+            <span class="chip">Computer Vision</span>
+            <span class="chip">Signal Processing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="container">
+        <h2>Education</h2>
+        <div class="grid-2">
+
+          <div class="card">
+            <h3>Indian Institute of Technology Bombay</h3>
+            <p class="meta">Mumbai • Aug 2016 – Jun 2021</p>
+            <ul>
+              <li>Bachelor and Master of Technology in Electrical Engineering, Communication & Signal Processing.</li>
+              <li>Minor in Computer Science.</li>
+              <li>Major CPI: 8.87 / 10.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Atomic Energy Central School</h3>
+            <p class="meta">Mumbai • May 2016</p>
+            <ul>
+              <li>CBSE Board Examination Score (12th Grade): 93.4%</li>
+              <li>CBSE Board Examination Score (10th Grade): 93.4%</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Courses & Activities</h2>
+        <div class="grid-2">
+
+          <div class="card">
+            <h3>Key Courses</h3>
+            <ul>
+              <li>Machine Learning, Online Learning, Advanced Topics in Machine Learning, Deep Learning Specialization, AI for Everyone</li>
+              <li>Probability and Random Processes, Data Analysis and Interpretation, Estimation and Identification, Information Theory and Coding</li>
+              <li>Communication Systems, Digital Communications, DSP, Control Systems, Communication Networks, Speech Processing, Wavelets</li>
+              <li>Data Structures and Algorithms, Logic for Computer Science, Digital Image Processing, Operating Systems, Computer Vision</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Extra-Curricular Highlights</h3>
+            <ul>
+              <li>Attended Summer School on Information Theory, Signal Processing, Communications and Networks.</li>
+              <li>Completed the Management Bootcamp conducted by Career Cell, IIT Bombay.</li>
+              <li>Won placements in ad-making, music video, and spoof-a-scene competitions during Freshiezza.</li>
+              <li>Completed a two-semester guitar course under NSO, IIT Bombay.</li>
+              <li>Represented school in a national-level basketball competition.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="card">
+          <p>If you'd like to connect regarding AI, algorithms, research collaborations, or engineering opportunities, feel free to reach out.</p>
+          <p><strong>Email:</strong> <a href="mailto:abhirajskanse@gmail.com">abhirajskanse@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+919969113740">+91 99691 13740</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://tinyurl.com/yx8s5bu6" target="_blank" rel="noopener noreferrer">View Profile</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Abhiraj Kanse. Built with GitHub Pages.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
